@@ -90,10 +90,10 @@
 
         <form id="loginForm">
 
-            <label>Username</label>
+            <label for="username">Username</label>
             <input type="text" id="username" required>
 
-            <label>Password</label>
+            <label for="password">Password</label>
             <input type="password" id="password" required>
 
             <button type="submit">Login</button>
@@ -104,48 +104,67 @@
 
     </div>
 
-<script>
-    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    <script>
+        const API_URL =
+            "https://coaching-backend-production.up.railway.app/api/enquiries";
 
-        event.preventDefault();
+        document.getElementById("loginForm").addEventListener(
+            "submit",
+            async function(event) {
 
-        const username = document.getElementById("username").value;
-        const password = document.getElementById("password").value;
-        const errorMessage = document.getElementById("errorMessage");
+                event.preventDefault();
 
-        if (username !== "aishu") {
-            errorMessage.textContent = "Invalid username or password.";
-            return;
-        }
+                const username =
+                    document.getElementById("username").value.trim();
 
-        const adminAuth = btoa(username + ":" + password);
+                const password =
+                    document.getElementById("password").value;
 
-        try {
-            const response = await fetch(
-                "http://localhost:8080/api/enquiries",
-                {
-                    method: "GET",
-                    headers: {
-                        "Authorization": "Basic " + adminAuth
-                    }
+                const errorMessage =
+                    document.getElementById("errorMessage");
+
+                errorMessage.textContent = "";
+
+                if (username !== "aishu") {
+                    errorMessage.textContent =
+                        "Invalid username or password.";
+                    return;
                 }
-            );
 
-            if (response.ok) {
-                sessionStorage.setItem("adminAuth", adminAuth);
-                window.location.href = "admin.html";
-            } else {
-                errorMessage.textContent = "Invalid username or password.";
+                const adminAuth = btoa(username + ":" + password);
+
+                try {
+                    const response = await fetch(API_URL, {
+                        method: "GET",
+                        headers: {
+                            "Authorization": "Basic " + adminAuth
+                        }
+                    });
+
+                    if (response.ok) {
+
+                        sessionStorage.setItem(
+                            "adminAuth",
+                            adminAuth
+                        );
+
+                        window.location.href = "admin.html";
+
+                    } else {
+                        errorMessage.textContent =
+                            "Invalid username or password.";
+                    }
+
+                } catch (error) {
+
+                    errorMessage.textContent =
+                        "Unable to connect to the server. Please try again.";
+
+                    console.error("Login error:", error);
+                }
             }
-
-        } catch (error) {
-            errorMessage.textContent =
-                "Unable to connect to the server.";
-        }
-    });
-</script>
-
+        );
+    </script>
 
 </body>
-
 </html>
