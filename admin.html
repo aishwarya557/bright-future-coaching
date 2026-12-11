@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future - Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #333;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 15px;
+            color: white;
+        }
+
+        .logout-btn, .delete-btn, .close-btn {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2, .table-container h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            border-left: 5px solid #2563eb;
+        }
+
+        .card.new-card {
+            border-left-color: #f59e0b;
+        }
+
+        .card.contacted-card {
+            border-left-color: #2563eb;
+        }
+
+        .card.confirmed-card {
+            border-left-color: #16a34a;
+        }
+
+        .card.backend-card {
+            border-left-color: #64748b;
+        }
+
+        .card h3 {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .card .status {
+            font-size: 18px;
+        }
+
+        .actions, .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .actions {
+            margin-bottom: 25px;
+        }
+
+        .actions h3 {
+            margin-bottom: 15px;
+        }
+
+        .refresh-btn, .view-btn {
+            background: #2563eb;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin: 10px 0 20px;
+            font-size: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            border: 1px solid #dce2eb;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border: 1px solid #dce2eb;
+        }
+
+        th {
+            background: #eff4ff;
+            color: #1e3a8a;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .message {
+            margin: 12px 0;
+            color: #555;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .status-select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: white;
+            min-width: 155px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 28px;
+            border-radius: 12px;
+        }
+
+        .modal-content h2 {
+            color: #1e3a8a;
+            margin-bottom: 22px;
+        }
+
+        .detail {
+            margin-bottom: 18px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .close-btn {
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 19px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Bright Future - Admin Dashboard</h1>
+    <button class="logout-btn" onclick="logoutAdmin()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Admin!</h2>
+        <p>Manage your student enquiries from here.</p>
+    </div>
+
+    <!-- Dashboard Summary Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Enquiries</h3>
+            <p id="totalEnquiries">0</p>
+        </div>
+
+        <div class="card new-card">
+            <h3>New Enquiries</h3>
+            <p id="newEnquiries">0</p>
+        </div>
+
+        <div class="card contacted-card">
+            <h3>Contacted</h3>
+            <p id="contactedEnquiries">0</p>
+        </div>
+
+        <div class="card confirmed-card">
+            <h3>Admission Confirmed</h3>
+            <p id="confirmedEnquiries">0</p>
+        </div>
+
+        <div class="card backend-card">
+            <h3>Backend Status</h3>
+            <p class="status" id="backendStatus">Checking...</p>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="actions">
+        <h3>Quick Actions</h3>
+        <button class="refresh-btn" onclick="loadEnquiries()">
+            Refresh Enquiries
+        </button>
+    </div>
+
+    <!-- Enquiry Table -->
+    <div class="table-container">
+
+        <h3>Student Enquiries</h3>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search by student name or email..."
+            oninput="searchEnquiries()"
+        >
+
+        <p class="message" id="message"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="enquiryTable"></tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<!-- View Details Modal -->
+<div class="modal" id="detailsModal">
+
+    <div class="modal-content">
+
+        <h2>Enquiry Details</h2>
+
+        <div class="detail">
+            <strong>Enquiry ID</strong>
+            <span id="detailId"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Student Name</strong>
+            <span id="detailName"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Email Address</strong>
+            <span id="detailEmail"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Message</strong>
+            <span id="detailMessage"></span>
+        </div>
+
+        <div class="detail">
+            <strong>Status</strong>
+            <span id="detailStatus"></span>
+        </div>
+
+        <button class="close-btn" onclick="closeDetails()">Close</button>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Bright Future Coaching Institute. Admin Panel.</p>
+</footer>
+
+<script>
+
+   const API_URL = "https://coaching-backend-production.up.railway.app/api/enquiries";
+
+    let allEnquiries = [];
+
+    // Check Admin Login
+    function getAdminAuth() {
+
+        const adminAuth = sessionStorage.getItem("adminAuth");
+
+        if (!adminAuth) {
+            window.location.href = "login.html";
+            return null;
+        }
+
+        return adminAuth;
+    }
+
+    // Logout
+    function logoutAdmin() {
+
+        sessionStorage.removeItem("adminAuth");
+
+        window.location.href = "login.html";
+    }
+
+    // Load Enquiries
+    async function loadEnquiries() {
+
+        const adminAuth = getAdminAuth();
+
+        if (!adminAuth) return;
+
+        const status = document.getElementById("backendStatus");
+        const message = document.getElementById("message");
+
+        status.textContent = "Checking...";
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(API_URL, {
+                headers: {
+                    "Authorization": "Basic " + adminAuth
+                }
+            });
+
+            if (response.status === 401 || response.status === 403) {
+
+                sessionStorage.removeItem("adminAuth");
+
+                window.location.href = "login.html";
+
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to load enquiries");
+            }
+
+            allEnquiries = await response.json();
+
+            status.textContent = "Connected";
+
+            // Update Summary Cards
+            updateDashboardCounts();
+
+            // Display Table
+            searchEnquiries();
+
+        } catch (error) {
+
+            status.textContent = "Disconnected";
+
+            message.textContent =
+                "Unable to load enquiries. Please check your backend.";
+
+            console.error(error);
+        }
+    }
+
+    // Update Dashboard Counts
+    function updateDashboardCounts() {
+
+        const total = allEnquiries.length;
+
+        const newCount = allEnquiries.filter(
+            enquiry => !enquiry.status || enquiry.status === "New"
+        ).length;
+
+        const contactedCount = allEnquiries.filter(
+            enquiry => enquiry.status === "Contacted"
+        ).length;
+
+        const confirmedCount = allEnquiries.filter(
+            enquiry => enquiry.status === "Admission Confirmed"
+        ).length;
+
+        document.getElementById("totalEnquiries").textContent = total;
+
+        document.getElementById("newEnquiries").textContent = newCount;
+
+        document.getElementById("contactedEnquiries").textContent =
+            contactedCount;
+
+        document.getElementById("confirmedEnquiries").textContent =
+            confirmedCount;
+    }
+
+    // Search Enquiries
+    function searchEnquiries() {
+
+        const searchValue = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+
+        const filteredEnquiries = allEnquiries.filter(enquiry => {
+
+            const name = (enquiry.name || "").toLowerCase();
+
+            const email = (enquiry.email || "").toLowerCase();
+
+            return name.includes(searchValue) ||
+                   email.includes(searchValue);
+
+        });
+
+        displayEnquiries(filteredEnquiries);
+    }
+
+    // Display Enquiries
+    function displayEnquiries(enquiries) {
+
+        const table = document.getElementById("enquiryTable");
+
+        const message = document.getElementById("message");
+
+        table.replaceChildren();
+
+        if (enquiries.length === 0) {
+
+            message.textContent = "No enquiries found.";
+
+            return;
+        }
+
+        message.textContent = "";
+
+        enquiries.forEach(enquiry => {
+
+            const row = document.createElement("tr");
+
+            const idCell = document.createElement("td");
+            idCell.textContent = enquiry.id;
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = enquiry.name || "";
+
+            const emailCell = document.createElement("td");
+            emailCell.textContent = enquiry.email || "";
+
+            const messageCell = document.createElement("td");
+            messageCell.textContent = enquiry.message || "";
+
+            // Status Dropdown
+            const statusCell = document.createElement("td");
+
+            const statusSelect = document.createElement("select");
+
+            statusSelect.className = "status-select";
+
+            ["New", "Contacted", "Admission Confirmed"].forEach(value => {
+
+                const option = document.createElement("option");
+
+                option.value = value;
+                option.textContent = value;
+
+                statusSelect.appendChild(option);
+
+            });
+
+            statusSelect.value = enquiry.status || "New";
+
+            statusSelect.addEventListener("change", () => {
+
+                updateEnquiryStatus(
+                    enquiry.id,
+                    statusSelect.value,
+                    statusSelect
+                );
+
+            });
+
+            statusCell.appendChild(statusSelect);
+
+            // Action Buttons
+            const actionCell = document.createElement("td");
+
+            const buttons = document.createElement("div");
+
+            buttons.className = "action-buttons";
+
+            const viewButton = document.createElement("button");
+
+            viewButton.textContent = "View";
+
+            viewButton.className = "view-btn";
+
+            viewButton.addEventListener("click", () => {
+                viewDetails(enquiry.id);
+            });
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+
+            deleteButton.className = "delete-btn";
+
+            deleteButton.addEventListener("click", () => {
+                deleteEnquiry(enquiry.id);
+            });
+
+            buttons.append(viewButton, deleteButton);
+
+            actionCell.appendChild(buttons);
+
+            row.append(
+                idCell,
+                nameCell,
+                emailCell,
+                messageCell,
+                statusCell,
+                actionCell
+            );
+
+            table.appendChild(row);
+
+        });
+    }
+
+    // Update Enquiry Status
+    async function updateEnquiryStatus(id, status, selectElement) {
+
+        const adminAuth = getAdminAuth();
+
+        if (!adminAuth) return;
+
+        selectElement.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                API_URL + "/" + id + "/status",
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        "Authorization": "Basic " + adminAuth,
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        status: status
+                    })
+                }
+            );
+
+            if (response.status === 401 || response.status === 403) {
+
+                sessionStorage.removeItem("adminAuth");
+
+                window.location.href = "login.html";
+
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to update status");
+            }
+
+            const updatedEnquiry = await response.json();
+
+            const index = allEnquiries.findIndex(
+                item => item.id === id
+            );
+
+            if (index !== -1) {
+                allEnquiries[index] = updatedEnquiry;
+            }
+
+            // Refresh summary counts
+            updateDashboardCounts();
+
+            alert("Enquiry status updated successfully!");
+
+        } catch (error) {
+
+            alert("Unable to update status. Please try again.");
+
+            console.error(error);
+
+            await loadEnquiries();
+
+        } finally {
+
+            selectElement.disabled = false;
+        }
+    }
+
+    // View Details
+    function viewDetails(id) {
+
+        const enquiry = allEnquiries.find(
+            item => item.id === id
+        );
+
+        if (!enquiry) return;
+
+        document.getElementById("detailId").textContent =
+            enquiry.id;
+
+        document.getElementById("detailName").textContent =
+            enquiry.name || "Not provided";
+
+        document.getElementById("detailEmail").textContent =
+            enquiry.email || "Not provided";
+
+        document.getElementById("detailMessage").textContent =
+            enquiry.message || "Not provided";
+
+        document.getElementById("detailStatus").textContent =
+            enquiry.status || "New";
+
+        document.getElementById("detailsModal").style.display = "flex";
+    }
+
+    // Close Details
+    function closeDetails() {
+
+        document.getElementById("detailsModal").style.display = "none";
+    }
+
+    document.getElementById("detailsModal").addEventListener(
+        "click",
+        event => {
+
+            if (event.target.id === "detailsModal") {
+                closeDetails();
+            }
+
+        }
+    );
+
+    // Delete Enquiry
+    async function deleteEnquiry(id) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this enquiry?"
+        );
+
+        if (!confirmed) return;
+
+        const adminAuth = getAdminAuth();
+
+        if (!adminAuth) return;
+
+        try {
+
+            const response = await fetch(API_URL + "/" + id, {
+
+                method: "DELETE",
+
+                headers: {
+                    "Authorization": "Basic " + adminAuth
+                }
+
+            });
+
+            if (response.status === 401 || response.status === 403) {
+
+                sessionStorage.removeItem("adminAuth");
+
+                window.location.href = "login.html";
+
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error("Unable to delete enquiry");
+            }
+
+            alert("Enquiry deleted successfully!");
+
+            await loadEnquiries();
+
+        } catch (error) {
+
+            alert("Unable to delete enquiry. Please try again.");
+
+            console.error(error);
+        }
+    }
+
+    // Load Dashboard on Opening
+    window.addEventListener("DOMContentLoaded", loadEnquiries);
+
+</script>
+
+</body>
+</html>
