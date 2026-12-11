@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - Bright Future</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        p {
+            text-align: center;
+            color: #64748b;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        #errorMessage {
+            color: red;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>Bright Future</h1>
+
+        <p>Admin Login</p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+            <input type="text" id="username" required>
+
+            <label>Password</label>
+            <input type="password" id="password" required>
+
+            <button type="submit">Login</button>
+
+            <p id="errorMessage"></p>
+
+        </form>
+
+    </div>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const errorMessage = document.getElementById("errorMessage");
+
+        if (username !== "aishu") {
+            errorMessage.textContent = "Invalid username or password.";
+            return;
+        }
+
+        const adminAuth = btoa(username + ":" + password);
+
+        try {
+            const response = await fetch(
+                "http://localhost:8080/api/enquiries",
+                {
+                    method: "GET",
+                    headers: {
+                        "Authorization": "Basic " + adminAuth
+                    }
+                }
+            );
+
+            if (response.ok) {
+                sessionStorage.setItem("adminAuth", adminAuth);
+                window.location.href = "admin.html";
+            } else {
+                errorMessage.textContent = "Invalid username or password.";
+            }
+
+        } catch (error) {
+            errorMessage.textContent =
+                "Unable to connect to the server.";
+        }
+    });
+</script>
+
+
+</body>
+
+</html>
