@@ -87,3 +87,7 @@ bright-future-coaching/
 
 **Maloth Aishwarya**  
 B.Tech Undergraduate – Computer Science and Engineering
+
+## Resume
+
+[View My Resume](Aishwarya_Resume.pdf)
