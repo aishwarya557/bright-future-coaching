@@ -64,6 +64,18 @@ bright-future-coaching/
 - Add email notifications for new enquiries.
 - Improve admin dashboard analytics.
 - Add more course details and features.
+  
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/Screenshot%202026-12-13%20105626.png)
+
+### About and Courses
+![About and Courses](screenshots/Screenshot%202026-12-13%20105647.png)
+
+### Contact Us
+![Contact Us](screenshots/Screenshot%202026-12-13%20105703.png)
+
 
 ## Author
 
