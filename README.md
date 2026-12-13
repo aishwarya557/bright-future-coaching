@@ -76,6 +76,12 @@ bright-future-coaching/
 ### Contact Us
 ![Contact Us](screenshots/Screenshot%202026-12-13%20105703.png)
 
+### Admin Login
+![Admin Login](screenshots/Screenshot%202026-12-13%20111026.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/Screenshot%202026-12-13%20111123.png)
+
 
 ## Author
 
